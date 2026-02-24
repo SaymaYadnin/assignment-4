@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+
+    <!-- tailwind+daisy -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        *{
+            font-family: "Geist", sans-serif;
+        }
+    </style>
+</head>
+<!-- class="min-w-96 max-w-6xl bg-red-50 mx-auto" -->
+<!--py-[60px] px-4 md:px-[140px] for full page padding  -->
+<body class="bg-sky-50 py-[60px] min-h-screen ">
+    <header class="w-[80%] mx-auto">
+        <h1 class="text-[32px] font-bold text-[#002C5C] mb-5">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-4">
+
+            <div class="flex flex-col gap-4 bg-white p-5 rounded-lg">
+                <p class="text-sm font-medium">Total</p>
+                <p id="total" class="text-2xl font-bold text-[#002C5C]">0</p>
+            </div>
+            
+            <div class="flex flex-col gap-4 bg-white p-5 rounded-lg">
+                <p class="text-sm font-medium">Interview</p>
+                <p id="interviewCount" class="text-2xl font-bold text-[#10B981]">0</p>
+            </div>
+
+            <div class="flex flex-col gap-4 bg-white p-5 rounded-lg">
+                <p class="text-sm font-medium">Rejected</p>
+                <p id="rejectedCount" class="text-2xl font-bold text-[#EF4444]">0</p>
+            </div>
+
+        </div>
+    </header>
+
+<hr class="w-[80%] mx-auto border-[#E6E7E9] my-8 ">
+
+
+    <main class="w-[80%] mx-auto">
+        <div class="flex justify-between mb-6">
+            <h1 class="text-[20px] font-semibold text-[#002C5C] ">Available Jobs</h1>
+            <p id="available-count" class="text-[16] font-medium text-[#64748B] ">8 jobs</p>
+        </div>
+
+        <div class="flex gap-2 mb-6">
+            <button onclick="toggleStyle('all-filter-btn')" class="text-xs font-semibold bg-[#3B82F6] text-white px-3 py-2 rounded-[4px] w-[80px] h-[32px]" id="all-filter-btn">All</button>
+            <button onclick="toggleStyle('interview-filter-btn')" class="text-xs font-semibold bg-white text-[#64748B] px-3 py-2 rounded-[4px] w-[80px] h-[32px]" id="interview-filter-btn">Interview</button>
+            <button onclick="toggleStyle('rejected-filter-btn')" class="text-xs font-semibold bg-white text-[#64748B] px-3 py-2 rounded-[4px] w-[80px] h-[32px]" id="rejected-filter-btn">Rejected</button>
+        </div>
+
+        <!-- filtered card -->
+        
+        <section id="filtered-section" class="hidden space-y-4">
+
+        </section>
+
+        <section id="allCards" class="space-y-4">
+            <!-- card 1 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px]">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> Mobile First Corp </h1>
+                        <p class="position text-[#64748B] mt-1"> React Native Developer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> Remote • Full-time • $130,000 - $175,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 2 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> WebFlow Agency </h1>
+                        <p class="position text-[#64748B] mt-1"> Web Designer & Developer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> Los Angeles, CA • Part-time • $80,000 - $120,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 3 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> DataViz Solutions </h1>
+                        <p class="position text-[#64748B] mt-1"> Data Visualization Specialist </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> Boston, MA • Full-time • $125,000 - $165,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button  onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 4 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> CloudFirst Inc </h1>
+                        <p class="position text-[#64748B] mt-1"> Backend Developer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> Seattle, WA • Full-time • $140,000 - $190,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 5 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> Innovation Labs </h1>
+                        <p class="position text-[#64748B] mt-1"> UI/UX Engineer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> Austin, TX • Full-time • $110,000 - $150,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 6 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> MegaCorp Solutions </h1>
+                        <p class="position text-[#64748B] mt-1"> JavaScript Developer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> New York, NY • Full-time • $130,000 - $170,00 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 7 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> StartupXYZ </h1>
+                        <p class="position text-[#64748B] mt-1"> Full Stack Engineer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> Remote • Full-time • $120,000 - $160,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+            <!-- card 8 -->
+            <div class="flex justify-between border-[#F1F2F4] p-6 bg-white rounded-[8px] ">
+                <!-- main part 1 -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="deviceName text-4xl font-semibold"> TechCorp Industries </h1>
+                        <p class="position text-[#64748B] mt-1"> Senior Frontend Developer </p>
+                    </div>
+
+                    <p class="jobDescription text-sm text-[#64748B]"> San Francisco, CA • Full-time • $130,000 - $175,000 </p>
+
+                    <div>
+                        <p class="state bg-[#EEF4FF] border-none text-[#002C5C] px-3 py-2 rounded-[4px] w-fit text-sm font-medium ">NOT APPLIED</p>
+                        <p class="notes text-sm text-[#323B49] mt-2"> We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects. </p>
+            </div>
+
+                    <div class="flex gap-2">
+                        <button class="interview-btn btn btn-outline btn-success px-3 py-2 rounded-[4px]">INTERVIEW</button>
+                        <button class="rejected-btn btn btn-outline btn-error px-3 py-2 rounded-[4px]">REJECTED</button>
+                    </div>
+                </div>
+
+                <!-- main part 2 -->
+                <div>
+                    <button onclick="deleteCard(this)" class="delete-btn"><img src="assets/delete.svg" alt=""></button>
+                </div>
+
+            </div>
+
+    </main>
+
+    
+
+    <script src="script.js"></script>
+</body>
+</html>
